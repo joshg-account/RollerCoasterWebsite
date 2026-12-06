@@ -1,0 +1,51 @@
+#title{
+    text-align: center;
+}
+form{
+    text-align: center;
+}
+.coasterDetails{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+.coasterDetails .detail{
+    width: 100%;
+}
+#errorText{
+    font-style: italic;
+    font-weight: bold;
+    color:rgb(177, 29, 29);
+    display: none;
+}
+.coasterOptions{
+    display: inline-flex;
+    /* border: 1px black solid; */
+    flex-direction:column;
+    align-content: center;
+}
+.C-Option{
+    text-decoration: none;
+    color: black;
+    padding:5px;
+}
+.C-Option:hover{
+    color: hsl(0, 0%, 52%);
+}
+.coasterOptions ol{
+    padding-left: 10px;
+    padding-right: 10px;
+    margin: 2px;
+    text-align: left;
+    list-style-position: outside;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+}
+.detail ul{
+    width: fit-content;
+    padding-left: 1.2em;
+    text-align: left;
+    margin: 0 auto;
+}

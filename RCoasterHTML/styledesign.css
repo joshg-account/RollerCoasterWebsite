@@ -1,0 +1,88 @@
+@font-face {
+    font-family: titleFont;
+    src: url("fonts/CarterOne-Regular.ttf");
+}
+@font-face {
+    font-family: mainContent;
+    src: url("fonts/OpenSans.ttf");
+}
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+}
+#topbar{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    height:70px;
+    width: 100%;
+    background-color: hsl(222, 54%, 22%)
+}
+header h1{
+    margin: 0;
+    font-size: x-large;
+    color:hsl(0, 0%, 100%);
+    text-align: center;
+    font-family: "titleFont";
+}
+#layout{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+#maincontent{
+    padding-top: 20px;
+    width: 60%;
+    height:85vh;
+    display: flex;
+    flex-direction: horizontal;
+}
+#SelectionInfo{
+    font-family: "mainContent";
+    font-weight: 500;
+    font-size: small;
+    color: hsl(0, 0%, 20%);
+    padding-top: 5%;
+    padding-left: 2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    width:30%;
+    height: 100%;
+    border: 2px solid black;
+}
+#cName{
+    margin-bottom: 10px;
+}
+#coasterInp{
+    display: flex;
+    align-items: center;
+}
+#searchButton{
+    padding-left: 10px;
+}
+#coasterInput{
+    border: 1px solid black;
+    border-radius: 10px;
+    padding:10px;
+    text-align: center;
+    width:80%;
+}
+#CoasterInfo{
+    width:70%;
+    height: 100%;
+    border: 2px solid black;
+}
+#searchButton:hover{
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
+#coasterInput:hover{
+    border: 2px solid black;
+}

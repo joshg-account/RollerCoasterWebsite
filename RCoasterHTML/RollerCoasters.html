@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Roller Coaster API</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1 id="title">Roller Coaster API</h1>
+        <hr>
+        <form id="coasterForm">
+            <label for="RollerCoasterName">Roller Coaster Name</label>
+            <input id="RollerCoasterName" name="coaster" type="text">
+            <input type="submit">
+        </form>
+        <div class="container">
+            <form id="confirmationForm">
+                <label id="errorText">There are multiple coasters with this name!</label>
+                    <div class="coasterOptions">
+                        <ol class="C-List">
+                            <!-- <li class="C-li"><a class="C-Option" href="">Coaster1</a></li>
+                            <li class="C-li"><a class="C-Option" href="">Coaster2</a></li> -->
+                        </ol>
+                    </div>
+            </form>
+
+            <script>
+                const API = "https://localhost:5203";
+                
+                document.getElementById('coasterForm').addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const name = document.getElementById('RollerCoasterName').value.trim();
+                    searchCoaster(name);
+                })
+
+                async function searchCoaster(name){
+                    for (const element of document.getElementsByClassName("detail")){
+                        element.textContent = "";
+                        element.style.display = "none";
+                    }
+
+                    const response = await fetch(API + "/spellcheck/" + name);
+                    const data = await response.json();
+                    document.getElementById('errorText').textContent = "There are multiple coasters with this name. Please select 1 from below:";
+                    if (!data.link && data.names.length > 0)
+                    {
+                        document.getElementById('errorText').style.display = 'block';
+                        const list = document.querySelector('.coasterOptions ol')
+                        list.innerHTML = '';
+                        data.names.forEach(CoasterName => {
+                            const li = document.createElement('li');
+                            const a = document.createElement('a');
+                            
+                            li.className = "C-li";
+                            a.textContent = CoasterName;
+                            a.href = '#';
+                            a.className = "C-Option";
+                            a.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                searchCoaster(CoasterName);
+                            });
+
+                            li.appendChild(a);
+                            list.appendChild(li);
+                        });
+                    }
+                    else if (!data.link)
+                    {
+                        document.getElementById('errorText').textContent = "We couldn't find a coaster with that name. Please enter a different name.";
+                        document.getElementById('errorText').style.display = 'block';
+                    }
+                    else{
+                        document.getElementById('errorText').style.display = 'none';
+                        for (const element  of document.getElementsByClassName("C-li")){
+                            element.textContent = "";
+                            element.style.display = "none";
+                        }
+                        
+                        for (const element of document.getElementsByClassName("detail")){
+                            const keyOrig = element.id;
+                            key = keyOrig;
+                            if (keyOrig == "length") key = "leng";
+                            const val = data[key];
+                            value = "" + val;
+                            if (val === undefined || val === null || val === "" || val === "false") continue;
+                            if (Array.isArray(val) && (val.length === 0 || val[0] === "false")) continue;
+                            if (keyOrig == "elements" || keyOrig == "relocations") 
+                            { 
+                                element.textContent = keyOrig[0].toUpperCase() + keyOrig.substring(1) + ":";
+                                element.style.display = '';
+                                const ul = document.createElement('ul');
+                                val.forEach(ListItem => {
+                                    const li = document.createElement('li');
+                                    li.textContent = ListItem;
+                                    ul.appendChild(li);
+                                }); val
+                                element.appendChild(ul);
+                            }
+                            else if (value != "false")
+                            {
+                                element.textContent = keyOrig[0].toUpperCase() + keyOrig.substring(1) + ": " + value;
+                                element.style.display = '';
+                            }
+                        }
+                    }
+                }
+            </script>
+            <div class="coasterDetails">
+                <h4 id="name" class="detail">Name: </h4>
+                <h4 id="park" class="detail">Park: </h4>
+                <h4 id="status" class="detail">Status: </h4>
+                <h4 id="opened" class="detail">Opened: </h4>
+                <h4 id="manufacturer" class="detail">Manufacturer: </h4>
+                <h4 id="length" class="detail">Length: </h4>
+                <h4 id="height" class="detail">Height: </h4>
+                <h4 id="speed" class="detail">Speed: </h4>
+                <h4 id="inversions" class="detail">Inversions: </h4>
+                <h4 id="relocations" class="detail">Relocations: </h4>
+                <h4 id="capacity" class="detail">Capacity: </h4>
+                <h4 id="arrangement" class="detail">Arrangement: </h4>
+                <h4 id="elements" class="detail">Elements: </h4>
+            </div>
+        </div>
+    </body>
+</html>
