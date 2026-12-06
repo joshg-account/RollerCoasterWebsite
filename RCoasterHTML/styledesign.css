@@ -78,6 +78,26 @@ header h1{
     height: 100%;
     border: 2px solid black;
 }
+#CoasterList{
+    margin-top: 5px;
+    width: 90%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid black;
+    display:flex;
+    padding:10px;
+}
+.CoasterOption{
+    text-decoration: none;
+    color: black;
+}
+.Error{
+    color: red;
+    font-weight: 500;
+    font-style: italic;
+    margin-top: 2px;
+    margin-bottom: 0;
+}
 #searchButton:hover{
     cursor: pointer;
     width: 30px;
