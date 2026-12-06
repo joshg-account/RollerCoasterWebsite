@@ -42,6 +42,51 @@ header h1{
     display: flex;
     flex-direction: horizontal;
 }
+#InfoContainer{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding-top: 20px;
+    padding-right: 2%;
+    gap: 20px;
+}
+.infoBox{
+    border: 2px solid black;
+    flex: 1;
+    border-radius: 10px;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap:0;
+    padding-top: 10px;
+}
+.infoBoxInfo {
+    margin: 2px;
+    font-size: x-small;
+    padding-left: 20px;
+}
+.infoBoxTitle{
+    align-self: center;
+    font-size: medium;
+    margin: 2px;
+    padding-bottom: 5px;
+}
+#rightInfo{
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.detail{
+    font-weight: 500;
+}
+#leftInfo{
+    font-weight: 500;
+    flex: 1;
+    width:100%;
+}
 #SelectionInfo{
     font-family: "mainContent";
     font-weight: 500;
@@ -74,9 +119,21 @@ header h1{
     width:80%;
 }
 #CoasterInfo{
+    font-weight: 500;
+    font-family: "mainContent";
+    font-size: small;
+    color: hsl(0, 0%, 20%);
+    padding-left: 2%;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
     width:70%;
     height: 100%;
     border: 2px solid black;
+}
+#name{
+    align-self: center;
+    font-size: 40px;
 }
 #CoasterList{
     margin-top: 5px;
@@ -85,13 +142,16 @@ header h1{
     border-radius: 10px;
     border: 1px solid black;
     display:flex;
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
     padding:10px;
 }
 .CoasterOption{
     text-decoration: none;
     color: black;
 }
-.Error{
+.Error, .MultiCoaster{
     color: red;
     font-weight: 500;
     font-style: italic;
@@ -105,4 +165,7 @@ header h1{
 }
 #coasterInput:hover{
     border: 2px solid black;
+}
+.CoasterOption:hover{
+    font-weight: bold;
 }
